@@ -7,19 +7,22 @@ void ResourceFarmState::Enter() {
 }
 
 void ResourceFarmState::Layout() {
+  Color whiteButtonColor = WHITE;
+  Color blackButtonColor = BLACK;
+  Color grayButtonColor = GRAY;
   upgradeButton_ = Button(
       (Rectangle){10, 100, 200, 50},
-      "Upgrade", 24, WHITE, BLACK);
+      "Upgrade", 24, whiteButtonColor, blackButtonColor, grayButtonColor);
 
   farmButton_ = Button(
       (Rectangle){200, 290, 200, 100},
       "Farmar",
-      24, WHITE, BLACK);
+      24, whiteButtonColor, blackButtonColor, grayButtonColor);
 
   sellButton_ = Button(
       (Rectangle){200, 400, 200, 100},
       "Vender",
-      24, WHITE, BLACK);
+      24, whiteButtonColor, blackButtonColor, grayButtonColor);
 }
 
 void ResourceFarmState::Update() {
@@ -35,6 +38,7 @@ void ResourceFarmState::Update() {
 
   if (farmButton_.Update()) {
     isFarming_ = !isFarming_;
+    farmButton_.SetActive();
   }
 
   if (upgradeButton_.Update()) {

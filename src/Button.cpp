@@ -5,11 +5,13 @@ Button::Button(Rectangle bounds,
                const std::string &label,
                int fontSize,
                Color normalColor,
-               Color hoverColor) : bounds_(bounds),
-                                   label_(label),
-                                   fontSize_(fontSize),
-                                   normalColor_(normalColor),
-                                   hoverColor_(hoverColor) {
+               Color hoverColor,
+               Color activeColor) : bounds_(bounds),
+                                    label_(label),
+                                    fontSize_(fontSize),
+                                    normalColor_(normalColor),
+                                    hoverColor_(hoverColor),
+                                    activeColor_(activeColor) {
 }
 
 bool Button::Update() {
@@ -34,6 +36,13 @@ Color Button::DefineColorBasedOnStatus_() {
   if (hovered_) {
     return hoverColor_;
   }
+  if (active_) {
+    return activeColor_;
+  }
 
   return normalColor_;
+}
+
+void Button::SetActive() {
+  active_ = !active_;
 }
