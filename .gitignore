@@ -1,0 +1,7 @@
+Makefile
+obj/
+obj/*
+*.o
+main
+.clang-format
+compile_commands.json
