@@ -13,7 +13,6 @@ public:
 
   void SetLabel(std::string newLabel);
   void SetActive();
-  void ToggleVisibility();
 
 private:
   Color DefineColorBasedOnStatus_();
