@@ -2,6 +2,7 @@
 
 #include "BaseState.hpp"
 #include "Button.hpp"
+#include "SideBar.hpp"
 
 class ResourceFarmState : public BaseState {
 public:
@@ -12,6 +13,8 @@ public:
   void Layout() override;
 
 private:
+  SideBar *sidebar_{nullptr};
+
   Button farmButton_;
   Button upgradeButton_;
   Button sellButton_;

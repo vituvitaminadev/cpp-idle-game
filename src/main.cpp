@@ -5,7 +5,7 @@
 
 int main() {
   auto &gm = GameManager::Instance();
-  gm.Init(600, 800);
+  gm.Init();
   gm.ChangeState(std::make_unique<ResourceFarmState>());
   gm.Run();
   gm.Shutdown();

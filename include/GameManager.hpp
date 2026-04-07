@@ -1,16 +1,18 @@
 #pragma once
 
 #include "BaseState.hpp"
+#include "SideBar.hpp"
 #include <memory>
 
 class GameManager {
 public:
   static GameManager &Instance();
-  void Init(int screenWidth, int screenHeight);
+  void Init();
   void Run();
   void Shutdown();
 
   void ChangeState(std::unique_ptr<BaseState> newState);
+  SideBar &GetSideBar();
 
 private:
   GameManager() = default;
@@ -21,4 +23,5 @@ private:
   int screenWidth_{0};
   int screenHeight_{0};
   std::unique_ptr<BaseState> currentState_{nullptr};
+  SideBar sideBar_;
 };
